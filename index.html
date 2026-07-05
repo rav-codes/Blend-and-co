@@ -1,0 +1,991 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Blend &amp; Co. — The Modern Guide to Men's Grooming</title>
+<meta name="description" content="Blend & Co. is a men's grooming, health, and lifestyle platform that helps you discover trusted barbers, build better self-care routines, and explore local recommendations worth your time." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Oswald:wght@500;600&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-0: #0c0d0f;
+    --bg-1: #131518;
+    --bg-2: #0f1113;
+    --panel-alt: #1b1e22;
+    --ink: #ffffff;
+    --ink-soft: rgba(255,255,255,0.72);
+    --muted: rgba(255,255,255,0.55);
+    --line: rgba(255,255,255,0.14);
+    --orange: #F27100;
+    --orange-deep: #c95c00;
+    --card-light: #ffffff;
+    --card-ink: #0d0e10;
+    --card-line: #e6e6e6;
+    --card-muted: #6b6b6b;
+    --focus: #ffb066;
+    --radius: 2px;
+    --max: 1240px;
+    --display: "Archivo Black", "Arial Black", sans-serif;
+    --label: "Oswald", "Arial Narrow", sans-serif;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  html, body { overflow-x: hidden; }
+
+  body {
+    margin: 0;
+    background: var(--bg-0);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  ::selection { background: var(--orange); color: #0c0d0f; }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  .wrap {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 32px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .eyebrow {
+    font-family: var(--label);
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--orange);
+    font-weight: 600;
+  }
+
+  .rule {
+    width: 90px;
+    height: 3px;
+    background: var(--orange);
+    margin-top: 18px;
+    border: none;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--display);
+    font-weight: 400;
+    line-height: 1.08;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--label);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 15px 26px;
+    border-radius: var(--radius);
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary {
+    background: var(--orange);
+    color: #0c0d0f;
+  }
+  .btn-primary:hover { background: #ffffff; }
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    border-color: rgba(255,255,255,0.4);
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.1); border-color: #fff; }
+  .btn-dark {
+    background: var(--card-ink);
+    color: #fff;
+  }
+  .btn-dark:hover { background: var(--orange); color: #0c0d0f; }
+  .btn-outline-dark {
+    background: transparent;
+    color: var(--card-ink);
+    border-color: var(--card-ink);
+  }
+  .btn-outline-dark:hover { background: var(--card-ink); color: #fff; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.in-view { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---------- LOGO LOCKUP ---------- */
+  .logo-lockup {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    border: 4px solid var(--ink);
+    padding: 7px 14px 6px;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .logo-lockup .word {
+    font-family: var(--display);
+    font-size: 19px;
+    letter-spacing: 0.03em;
+    display: inline-block;
+    transform: skewX(-10deg) scaleX(0.92);
+    white-space: nowrap;
+  }
+  .logo-lockup .amp { color: var(--orange); }
+  .logo-lockup.on-light { border-color: var(--card-ink); color: var(--card-ink); background: var(--card-ink); }
+  .logo-lockup.on-light .word { color: #fff; }
+
+  .monogram {
+    width: 46px; height: 46px;
+    flex: none;
+    border: 3px solid var(--ink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--display);
+    line-height: 1.05;
+    color: var(--ink);
+  }
+  .monogram .l1 { font-size: 14px; }
+  .monogram .l1 .amp { color: var(--orange); }
+  .monogram .l2 { font-size: 10px; opacity: 0.8; }
+
+  /* ---------- EDGE MOTIFS ---------- */
+  .edge-label {
+    position: absolute;
+    top: 50%;
+    right: 22px;
+    transform: translateY(-50%) rotate(180deg);
+    writing-mode: vertical-rl;
+    font-family: var(--label);
+    letter-spacing: 0.35em;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.22);
+    z-index: 1;
+    pointer-events: none;
+  }
+  .has-wedge { position: relative; overflow: hidden; }
+  .has-wedge::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--panel-alt);
+    clip-path: polygon(42% 0, 100% 0, 100% 100%, 62% 100%);
+    z-index: 0;
+  }
+
+  /* ---------- HEADER ---------- */
+  header.site {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(12, 13, 15, 0.86);
+    backdrop-filter: saturate(160%) blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 32px;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .nav-links a {
+    text-decoration: none;
+    font-family: var(--label);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    position: relative;
+  }
+  .nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: -6px;
+    height: 2px;
+    background: var(--orange);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+  }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-cta { display: flex; align-items: center; gap: 14px; }
+  .nav-mobile-cta { display: none; }
+  .nav-toggle {
+    display: none;
+    background: none;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 8px 10px;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    color: var(--ink);
+  }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    position: relative;
+    padding: 88px 0 84px;
+    background: var(--bg-0);
+  }
+  .hero-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 56px;
+    align-items: center;
+  }
+  .hero h1 {
+    font-size: clamp(36px, 5vw, 60px);
+    color: var(--ink);
+    margin-top: 20px;
+    letter-spacing: 0.005em;
+  }
+  .hero h1 .accent { color: var(--orange); }
+  .hero-sub {
+    font-size: 18px;
+    line-height: 1.65;
+    color: var(--ink-soft);
+    max-width: 520px;
+    margin: 26px 0 36px;
+    font-family: var(--sans);
+  }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 44px; }
+  .hero-meta {
+    display: flex;
+    gap: 36px;
+    flex-wrap: wrap;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+  }
+  .hero-meta div { min-width: 120px; }
+  .hero-meta .num {
+    font-family: var(--display);
+    font-size: 28px;
+    color: var(--ink);
+    display: block;
+  }
+  .hero-meta .label {
+    font-family: var(--label);
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+  }
+
+  .hero-visual {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: linear-gradient(150deg, #2b2b2b, #060606 72%);
+    box-shadow: 0 40px 80px -30px rgba(0,0,0,0.7);
+  }
+  .hero-visual .texture {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 25% 15%, rgba(255,255,255,0.14), transparent 45%),
+      radial-gradient(circle at 80% 80%, rgba(242,113,0,0.18), transparent 55%),
+      repeating-linear-gradient(115deg, rgba(255,255,255,0.035) 0 2px, transparent 2px 14px);
+  }
+  .hero-mono-badge {
+    position: absolute;
+    top: 20px; left: 20px;
+  }
+  .hero-badge {
+    position: absolute;
+    top: 22px; right: 20px;
+    background: var(--ink);
+    color: var(--card-ink);
+    font-family: var(--label);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 7px 12px;
+    border-radius: var(--radius);
+  }
+  .hero-card {
+    position: absolute;
+    left: 20px; right: 20px; bottom: 20px;
+    background: rgba(12,13,15,0.78);
+    border: 1px solid rgba(255,255,255,0.16);
+    backdrop-filter: blur(6px);
+    padding: 20px 22px;
+    border-radius: var(--radius);
+  }
+  .hero-card .tag {
+    font-family: var(--label);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--orange);
+    font-weight: 600;
+  }
+  .hero-card h3 {
+    font-family: var(--sans);
+    text-transform: none;
+    font-weight: 700;
+    color: var(--ink);
+    font-size: 20px;
+    margin: 8px 0 4px;
+  }
+  .hero-card p { margin: 0; color: rgba(255,255,255,0.65); font-size: 13.5px; }
+
+  /* ---------- SECTION SHELL ---------- */
+  section { padding: 108px 0; }
+  .section-head { max-width: 640px; margin-bottom: 56px; }
+  .section-head h2 { font-size: clamp(28px, 3.4vw, 42px); margin-top: 14px; color: var(--ink); }
+  .section-head p {
+    font-size: 16.5px;
+    color: var(--ink-soft);
+    margin-top: 18px;
+    line-height: 1.7;
+    font-family: var(--sans);
+    text-transform: none;
+  }
+
+  /* ---------- WHAT IT IS ---------- */
+  .what { background: var(--bg-1); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .what-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 64px; align-items: start; }
+  .what-lede {
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: 25px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .what-lede em { font-style: italic; color: var(--orange); font-weight: 600; }
+  .pillar-list { display: flex; flex-direction: column; }
+  .pillar {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 20px;
+    padding: 26px 0;
+    border-top: 1px solid var(--line);
+  }
+  .pillar:last-child { border-bottom: 1px solid var(--line); }
+  .pillar .idx { font-family: var(--display); font-size: 20px; color: var(--orange); }
+  .pillar h3 {
+    font-size: 16px;
+    font-weight: 600;
+    font-family: var(--label);
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+  .pillar p { margin: 0; color: var(--ink-soft); font-size: 15px; line-height: 1.65; font-family: var(--sans); text-transform: none; }
+
+  /* ---------- HOW IT WORKS ---------- */
+  .how { background: var(--bg-0); }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+  .step { background: #101214; padding: 34px 28px 38px; position: relative; }
+  .step .step-num { font-family: var(--display); font-size: 36px; color: rgba(255,255,255,0.16); display: block; margin-bottom: 18px; }
+  .step h3 { font-family: var(--label); font-size: 15px; letter-spacing: 0.04em; font-weight: 600; color: var(--ink); margin-bottom: 10px; }
+  .step p { font-size: 14.5px; color: var(--ink-soft); line-height: 1.65; margin: 0; font-family: var(--sans); text-transform: none; }
+  .step-arrow {
+    position: absolute; top: 34px; right: -13px;
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--orange); color: #0c0d0f;
+    font-size: 13px; display: flex; align-items: center; justify-content: center;
+    z-index: 2; font-weight: 700;
+  }
+  .step:last-child .step-arrow { display: none; }
+
+  /* ---------- EXPLORE PLATFORM ---------- */
+  .explore { background: var(--bg-2); }
+  .explore-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+  .feature-card {
+    background: var(--bg-1);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 30px 26px;
+    display: flex;
+    flex-direction: column;
+    min-height: 250px;
+    transition: box-shadow 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
+  }
+  .feature-card:hover { box-shadow: 0 24px 40px -28px rgba(0,0,0,0.5); transform: translateY(-4px); border-color: var(--orange); }
+  .feature-card .chip {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: rgba(242,113,0,0.14);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--orange); font-family: var(--display); font-size: 16px; margin-bottom: 22px;
+  }
+  .feature-card h3 { font-family: var(--label); font-size: 16.5px; letter-spacing: 0.03em; font-weight: 600; margin-bottom: 10px; color: var(--ink); }
+  .feature-card p { font-size: 14.5px; color: var(--ink-soft); line-height: 1.65; margin: 0 0 auto; font-family: var(--sans); text-transform: none; }
+  .feature-card .tagline { margin-top: 20px; font-family: var(--label); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.14em; font-weight: 600; color: var(--orange); }
+
+  /* App-screen light card: search mock */
+  .app-card {
+    background: var(--card-light);
+    color: var(--card-ink);
+    border-radius: var(--radius);
+    box-shadow: 0 30px 70px -30px rgba(0,0,0,0.55);
+  }
+  .search-mock {
+    margin-top: 56px;
+    padding: 10px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr) auto;
+    gap: 8px;
+  }
+  .search-field { padding: 14px 16px; border-right: 1px solid var(--card-line); }
+  .search-field:last-of-type { border-right: none; }
+  .search-field .lab {
+    font-family: var(--label);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--card-muted);
+    font-weight: 600;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .search-field .val { font-size: 14.5px; color: var(--card-ink); font-weight: 600; font-family: var(--sans); }
+  .search-mock .btn { align-self: center; margin: 0 4px; }
+
+  /* ---------- FOR BARBERS ---------- */
+  .barbers { background: var(--bg-1); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .barbers-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .barbers-copy .section-head { margin-bottom: 32px; }
+  .barber-points { display: grid; gap: 18px; margin-bottom: 40px; }
+  .barber-point { display: flex; gap: 16px; align-items: flex-start; }
+  .barber-point .check {
+    flex: none; width: 24px; height: 24px; border-radius: 50%;
+    background: var(--orange); color: #0c0d0f; font-size: 13px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; margin-top: 2px;
+  }
+  .barber-point strong { display: block; font-size: 15.5px; margin-bottom: 2px; font-family: var(--sans); text-transform: none; color: var(--ink); }
+  .barber-point span { font-size: 14.5px; color: var(--ink-soft); line-height: 1.6; }
+  .barber-note {
+    font-size: 13.5px; color: var(--ink-soft);
+    border-top: 1px solid var(--line); padding-top: 20px; line-height: 1.65;
+  }
+  .barber-note strong { color: var(--ink); }
+
+  /* Barber profile — light app screen */
+  .barber-visual { padding: 8px; }
+  .profile-mock { padding: 22px; }
+  .profile-mock .top { display: flex; gap: 16px; align-items: center; padding-bottom: 20px; border-bottom: 1px solid var(--card-line); margin-bottom: 20px; }
+  .avatar { width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(155deg, #2b2b2b, #060606); flex: none; }
+  .profile-mock .name { font-family: var(--sans); font-weight: 700; font-size: 19px; color: var(--card-ink); }
+  .profile-mock .loc { font-size: 13px; color: var(--card-muted); margin-top: 3px; font-family: var(--sans); }
+  .badge-verified {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-family: var(--label);
+    font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+    color: #fff; background: var(--card-ink);
+    padding: 4px 10px; border-radius: 20px; margin-top: 7px;
+  }
+  .badge-verified .dot { color: var(--orange); }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .pill {
+    font-family: var(--sans);
+    font-size: 12.5px; font-weight: 600; padding: 6px 12px; border-radius: 20px;
+    background: #f0f0f0; color: #262626;
+  }
+  .profile-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 20px; }
+  .profile-gallery div { aspect-ratio: 1; border-radius: var(--radius); background: linear-gradient(160deg, #d9d9d9, #8a8a8a); }
+  .profile-gallery div:nth-child(2) { background: linear-gradient(160deg, #3d3d3d, #101010); }
+  .profile-gallery div:nth-child(3) { background: linear-gradient(160deg, #b5b5b5, #4a4a4a); }
+  .profile-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    padding: 16px 0; margin-bottom: 20px; border-top: 1px solid var(--card-line); border-bottom: 1px solid var(--card-line);
+  }
+  .profile-stats div { text-align: center; }
+  .profile-stats .n { font-family: var(--display); font-size: 20px; color: var(--card-ink); display: block; }
+  .profile-stats .l { font-family: var(--label); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--card-muted); }
+  .profile-actions { display: flex; gap: 10px; }
+  .profile-actions .btn { flex: 1; justify-content: center; font-size: 12.5px; padding: 12px 16px; }
+
+  /* ---------- CITY GUIDES / EDITORIAL ---------- */
+  .editorial { background: var(--bg-2); }
+  .editorial-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 24px; }
+  .story-card {
+    position: relative; border-radius: var(--radius); overflow: hidden;
+    min-height: 420px; display: flex; align-items: flex-end;
+    color: #fff; text-decoration: none; isolation: isolate;
+    transition: transform 0.3s ease;
+    border: 1px solid var(--line);
+  }
+  .story-card:hover { transform: translateY(-2px); }
+  .story-card.tall { grid-row: span 2; min-height: 100%; }
+  .story-card::before {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(165deg, var(--g1, #3a3a3a), var(--g2, #0a0a0a));
+    z-index: -2;
+  }
+  .story-card::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(10,10,10,0) 30%, rgba(10,10,10,0.9) 100%);
+    z-index: -1;
+  }
+  .story-card .inner { padding: 26px; position: relative; }
+  .story-card .cat {
+    font-family: var(--label); font-size: 11px; text-transform: uppercase; letter-spacing: 0.16em;
+    font-weight: 600; color: var(--orange); margin-bottom: 10px; display: block;
+  }
+  .story-card .cat::after { content: ""; display: block; width: 30px; height: 2px; background: var(--orange); margin-top: 8px; }
+  .story-card h3 {
+    font-family: var(--sans); text-transform: none; font-weight: 700;
+    font-size: 22px; line-height: 1.3; margin-bottom: 8px; letter-spacing: 0;
+  }
+  .story-card p { font-size: 13.5px; color: rgba(255,255,255,0.7); margin: 0; max-width: 34ch; font-family: var(--sans); }
+
+  .c1 { --g1: #4a4a4a; --g2: #0a0a0a; }
+  .c2 { --g1: #3a3a3a; --g2: #0d0d0d; }
+  .c3 { --g1: #333333; --g2: #0a0a0a; }
+  .c4 { --g1: #454545; --g2: #101010; }
+  .c5 { --g1: #383838; --g2: #0c0c0c; }
+
+  /* ---------- CLOSING CTA ---------- */
+  .closing { background: var(--bg-0); color: var(--ink); text-align: center; padding: 128px 0; }
+  .closing .eyebrow { justify-content: center; display: flex; }
+  .closing .rule { margin-left: auto; margin-right: auto; }
+  .closing h2 { font-size: clamp(30px, 4.4vw, 50px); color: var(--ink); margin-top: 18px; }
+  .closing p {
+    max-width: 560px; margin: 20px auto 40px; font-size: 17px;
+    color: var(--ink-soft); line-height: 1.7; font-family: var(--sans); text-transform: none;
+  }
+  .closing-ctas { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+
+  /* ---------- FOOTER ---------- */
+  footer.site { background: #08090a; color: rgba(255,255,255,0.55); padding: 64px 0 28px; border-top: 1px solid var(--line); }
+  .footer-top { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 48px; border-bottom: 1px solid var(--line); }
+  .footer-brand p { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,0.45); max-width: 300px; margin-top: 18px; font-family: var(--sans); }
+  .footer-col h4 {
+    font-family: var(--label); font-size: 12px; text-transform: uppercase; letter-spacing: 0.16em;
+    color: rgba(255,255,255,0.85); margin-bottom: 18px; font-weight: 600;
+  }
+  .footer-col ul { list-style: none; margin: 0; padding: 0; }
+  .footer-col li { margin-bottom: 12px; }
+  .footer-col a { text-decoration: none; font-size: 14px; color: rgba(255,255,255,0.55); transition: color 0.2s ease; font-family: var(--sans); }
+  .footer-col a:hover { color: var(--orange); }
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center; padding-top: 26px;
+    font-family: var(--label); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: rgba(255,255,255,0.35); flex-wrap: wrap; gap: 12px;
+  }
+  .footer-bottom .socials { display: flex; gap: 20px; }
+  .footer-bottom .socials a { color: rgba(255,255,255,0.5); font-size: 11px; text-decoration: none; font-weight: 600; letter-spacing: 0.14em; }
+  .footer-bottom .socials a:hover { color: var(--orange); }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 980px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-visual { max-width: 460px; aspect-ratio: 16/11; }
+    .what-grid { grid-template-columns: 1fr; gap: 40px; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .step-arrow { display: none; }
+    .explore-grid { grid-template-columns: 1fr 1fr; }
+    .barbers-grid { grid-template-columns: 1fr; }
+    .barbers-grid .barber-visual { order: -1; max-width: 440px; margin: 0 auto; width: 100%; }
+    .editorial-grid { grid-template-columns: 1fr 1fr; }
+    .story-card.tall { grid-row: span 1; min-height: 420px; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .search-mock { grid-template-columns: 1fr 1fr; }
+    .edge-label { display: none; }
+  }
+
+  @media (max-width: 720px) {
+    .wrap { padding: 0 20px; }
+    .nav { padding: 14px 20px; }
+    .nav-links, .nav-cta { display: none; }
+    .nav-toggle { display: inline-flex; }
+    .nav.open .nav-links {
+      display: flex; position: absolute; top: 100%; left: 0; right: 0;
+      flex-direction: column; background: var(--bg-0); padding: 22px 20px 26px;
+      border-bottom: 1px solid var(--line); gap: 18px;
+    }
+    .nav-mobile-cta { display: block; margin-top: 4px; }
+    .nav-mobile-cta .btn { width: 100%; justify-content: center; }
+    section { padding: 72px 0; }
+    .hero { padding: 52px 0 56px; }
+    .hero-meta { gap: 24px; }
+    .explore-grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; }
+    .editorial-grid { grid-template-columns: 1fr; }
+    .story-card.tall { min-height: 380px; }
+    .footer-top { grid-template-columns: 1fr; gap: 32px; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; }
+    .search-mock { grid-template-columns: 1fr; }
+    .profile-stats { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <nav class="nav" id="nav">
+    <a href="#top" class="logo-lockup"><span class="word">BLEND<span class="amp">&amp;</span>CO.</span></a>
+    <ul class="nav-links">
+      <li><a href="#explore">Directory</a></li>
+      <li><a href="#how">How It Works</a></li>
+      <li><a href="#barbers">For Barbers</a></li>
+      <li><a href="#editorial">City Guides</a></li>
+      <li class="nav-mobile-cta"><a href="#barbers" class="btn btn-primary">Join the Directory</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="#explore" class="btn btn-ghost">Explore Barbers</a>
+      <a href="#barbers" class="btn btn-primary">Join the Directory</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav">&#9776;</button>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero has-wedge">
+    <span class="edge-label">Grooming Directory &middot; 2026</span>
+    <div class="wrap hero-grid">
+      <div class="hero-copy reveal in-view">
+        <span class="eyebrow">Men's Grooming &middot; Health &middot; Lifestyle</span>
+        <h1>The Modern Guide to<br><span class="accent">Looking Sharp</span><br>and Living Well.</h1>
+        <p class="hero-sub">Blend &amp; Co. helps men find trusted barbers, build better self-care routines, and discover the grooming, wellness, and lifestyle recommendations worth their time — city by city.</p>
+        <div class="hero-ctas">
+          <a href="#explore" class="btn btn-primary">Explore Barbers</a>
+          <a href="#editorial" class="btn btn-ghost">Browse City Guides</a>
+          <a href="#barbers" class="btn btn-ghost">Join the Directory</a>
+        </div>
+        <div class="hero-meta">
+          <div><span class="num">500+</span><span class="label">Barbers &amp; Shops</span></div>
+          <div><span class="num">30+</span><span class="label">Cities Covered</span></div>
+          <div><span class="num">100%</span><span class="label">Book Direct, No Middleman</span></div>
+        </div>
+      </div>
+      <div class="hero-visual reveal in-view">
+        <div class="texture"></div>
+        <div class="hero-mono-badge">
+          <div class="monogram"><span class="l1">B<span class="amp">&amp;</span></span><span class="l2">CO.</span></div>
+        </div>
+        <span class="hero-badge">Verified Profile</span>
+        <div class="hero-card">
+          <span class="tag">Featured &middot; Austin, TX</span>
+          <h3>The Fade Room Barbershop</h3>
+          <p>Skin fades, beard sculpting &amp; classic straight-razor shaves. Booking via Squire.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT BLEND & CO IS -->
+  <section class="what" id="what">
+    <div class="wrap">
+      <div class="what-grid">
+        <div class="reveal">
+          <span class="eyebrow">What Blend &amp; Co. Is</span>
+          <hr class="rule" style="margin-bottom:22px;">
+          <p class="what-lede">Blend &amp; Co. is a <em>destination</em>, not a booking app — a curated home base for men who care about how they look, how they feel, and where they go to get it right.</p>
+          <p style="color:var(--ink-soft); font-size:15.5px; line-height:1.7; margin-top:22px; max-width:46ch; font-family:var(--sans);">We bring together trusted barber discovery, everyday self-care guidance, and local expertise so you always know where — and who — to trust with your grooming routine.</p>
+        </div>
+        <div class="pillar-list reveal">
+          <div class="pillar">
+            <span class="idx">01</span>
+            <div><h3>Trusted Barber Discovery</h3><p>Every profile is built around real specialties, real work, and real reputations — so you can choose with confidence, not guesswork.</p></div>
+          </div>
+          <div class="pillar">
+            <span class="idx">02</span>
+            <div><h3>Better Self-Care Routines</h3><p>Editorial guidance on grooming, skincare, beard care, and wellness habits that actually fit a man's life.</p></div>
+          </div>
+          <div class="pillar">
+            <span class="idx">03</span>
+            <div><h3>Local, Relevant Recommendations</h3><p>Grooming and lifestyle picks tailored to your city — not a generic national list that misses what's actually good nearby.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how has-wedge" id="how">
+    <span class="edge-label">How It Works</span>
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">How It Works</span>
+        <h2>From Search to Sharp,<br>in Four Steps.</h2>
+        <p>No accounts to manage, no software to learn. Just a faster, more confident way to find who you're looking for.</p>
+      </div>
+      <div class="steps reveal">
+        <div class="step">
+          <span class="step-num">01</span>
+          <h3>Search by What Matters</h3>
+          <p>City, service, specialty, price range, or shop style — filter down to exactly the fit you're after.</p>
+          <span class="step-arrow">&rarr;</span>
+        </div>
+        <div class="step">
+          <span class="step-num">02</span>
+          <h3>Discover the Right Profile</h3>
+          <p>Browse barber and shop pages with photos, bios, specialties, and services laid out clearly.</p>
+          <span class="step-arrow">&rarr;</span>
+        </div>
+        <div class="step">
+          <span class="step-num">03</span>
+          <h3>Explore Guides &amp; Editorial</h3>
+          <p>Read city grooming guides and lifestyle content to sharpen your routine along the way.</p>
+          <span class="step-arrow">&rarr;</span>
+        </div>
+        <div class="step">
+          <span class="step-num">04</span>
+          <h3>Book Directly With Them</h3>
+          <p>Click through to the provider's own booking platform. We make the introduction — they handle the rest.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPLORE THE PLATFORM -->
+  <section class="explore" id="explore">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Explore the Platform</span>
+        <h2>Everything You Need to<br>Find Your Next Great Cut.</h2>
+        <p>A searchable directory, real profiles, city guides, and editorial content — built around discovery, not dashboards.</p>
+      </div>
+      <div class="explore-grid reveal">
+        <div class="feature-card">
+          <span class="chip">&#9776;</span>
+          <h3>Searchable Directory</h3>
+          <p>Filter barbers and shops nationwide by location, service, specialty, price, and style until you find the right match.</p>
+          <span class="tagline">Directory</span>
+        </div>
+        <div class="feature-card">
+          <span class="chip">&#9679;</span>
+          <h3>Barber &amp; Shop Profiles</h3>
+          <p>Photos, bios, specialties, service menus, social links, and a direct line to their booking platform.</p>
+          <span class="tagline">Profiles</span>
+        </div>
+        <div class="feature-card">
+          <span class="chip">&#9733;</span>
+          <h3>City Grooming Guides</h3>
+          <p>Curated, city-specific guides to the best barbers, shops, and grooming spots worth your time.</p>
+          <span class="tagline">City Guides</span>
+        </div>
+        <div class="feature-card">
+          <span class="chip">&#10022;</span>
+          <h3>Editorial Content</h3>
+          <p>Grooming, skincare, beard care, haircuts, and wellness — practical guidance for looking and feeling sharper.</p>
+          <span class="tagline">Editorial</span>
+        </div>
+      </div>
+
+      <div class="search-mock app-card reveal" role="group" aria-label="Example directory search">
+        <div class="search-field"><span class="lab">Location</span><span class="val">Austin, TX</span></div>
+        <div class="search-field"><span class="lab">Service</span><span class="val">Skin Fade</span></div>
+        <div class="search-field"><span class="lab">Specialty</span><span class="val">Beard Sculpting</span></div>
+        <div class="search-field"><span class="lab">Price</span><span class="val">$$ &middot; Mid-range</span></div>
+        <a href="#" class="btn btn-primary">Search</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOR BARBERS AND SHOPS -->
+  <section class="barbers" id="barbers">
+    <div class="wrap barbers-grid">
+      <div class="barbers-copy reveal">
+        <div class="section-head" style="margin-bottom:32px;">
+          <span class="eyebrow">For Barbers &amp; Shops</span>
+          <h2>Get Discovered by the<br>Clients Already Looking.</h2>
+          <p>Blend &amp; Co. gives your work visibility — no new booking system to adopt, no operations to overhaul.</p>
+        </div>
+        <div class="barber-points">
+          <div class="barber-point"><span class="check">&#10003;</span><div><strong>Claim or submit your profile</strong><span>List your shop or chair in minutes and take ownership of how you're presented.</span></div></div>
+          <div class="barber-point"><span class="check">&#10003;</span><div><strong>Showcase specialties &amp; services</strong><span>Highlight your cuts, techniques, and service menu with real photos of your work.</span></div></div>
+          <div class="barber-point"><span class="check">&#10003;</span><div><strong>Link socials &amp; booking</strong><span>Send clients straight to your Instagram, website, or existing booking platform.</span></div></div>
+          <div class="barber-point"><span class="check">&#10003;</span><div><strong>Appear in city guides &amp; featured spots</strong><span>Earn placement in local guides and featured directory positions as you build reputation.</span></div></div>
+        </div>
+        <p class="barber-note"><strong>What's next:</strong> As the platform grows, we'll layer in reviews, lead insights, reminders, and loyalty tools — but Phase 1 is about one thing: getting you found by the right clients.</p>
+        <a href="#" class="btn btn-primary" style="margin-top:28px;">Claim Your Listing</a>
+      </div>
+      <div class="barber-visual app-card reveal">
+        <div class="profile-mock">
+          <div class="top">
+            <div class="avatar"></div>
+            <div>
+              <div class="name">Marcus Bell</div>
+              <div class="loc">Fade District &middot; Brooklyn, NY</div>
+              <span class="badge-verified"><span class="dot">&#10003;</span> Verified Barber</span>
+            </div>
+          </div>
+          <div class="tag-row">
+            <span class="pill">Skin Fades</span>
+            <span class="pill">Beard Sculpting</span>
+            <span class="pill">Straight Razor</span>
+            <span class="pill">Curly Hair</span>
+          </div>
+          <div class="profile-gallery"><div></div><div></div><div></div></div>
+          <div class="profile-stats">
+            <div><span class="n">4.9</span><span class="l">Rating</span></div>
+            <div><span class="n">120</span><span class="l">Reviews</span></div>
+            <div><span class="n">3 yr</span><span class="l">On Blend &amp; Co.</span></div>
+          </div>
+          <div class="profile-actions">
+            <a href="#" class="btn btn-outline-dark">View Profile</a>
+            <a href="#" class="btn btn-dark">Book on Squire &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CITY GUIDES / EDITORIAL PREVIEW -->
+  <section class="editorial" id="editorial">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">City Guides &amp; Editorial</span>
+        <h2>Stories, Guides, and<br>Routines Worth Reading.</h2>
+        <p>A running library of city-specific guides and grooming editorial — built for men who want to stay sharp without doing all the research themselves.</p>
+      </div>
+      <div class="editorial-grid reveal">
+        <a href="#" class="story-card tall c1"><div class="inner"><span class="cat">City Guide</span><h3>The 12 Best Barbers in Austin Right Now</h3><p>From skin fades to old-school shaves — where the city's sharpest actually go.</p></div></a>
+        <a href="#" class="story-card c2"><div class="inner"><span class="cat">Haircuts</span><h3>Haircut Ideas Worth Bringing to Your Next Chair</h3><p>Reference-ready styles for every hair type and face shape.</p></div></a>
+        <a href="#" class="story-card c3"><div class="inner"><span class="cat">Beard Care</span><h3>The Beard Care Routine That Actually Works</h3><p>A simple, low-maintenance approach to a sharper beard.</p></div></a>
+        <a href="#" class="story-card c4"><div class="inner"><span class="cat">Skincare</span><h3>Men's Skincare Basics, Without the Overwhelm</h3><p>Four products, five minutes — a routine that fits real life.</p></div></a>
+        <a href="#" class="story-card c5"><div class="inner"><span class="cat">Wellness &amp; Lifestyle</span><h3>Self-Care Habits Sharp Men Actually Keep</h3><p>Small, local routines that build confidence over time.</p></div></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING CTA -->
+  <section class="closing has-wedge">
+    <span class="edge-label">Ready When You Are</span>
+    <div class="wrap">
+      <span class="eyebrow reveal">Ready When You Are</span>
+      <hr class="rule reveal">
+      <h2 class="reveal">Find Your Barber.<br>Build Your Routine. Look the Part.</h2>
+      <p class="reveal">Blend &amp; Co. is built to grow into the trusted home for men's grooming, wellness, and lifestyle — starting with a directory worth trusting today.</p>
+      <div class="closing-ctas reveal">
+        <a href="#explore" class="btn btn-primary">Explore Barbers</a>
+        <a href="#editorial" class="btn btn-ghost">Browse City Guides</a>
+        <a href="#barbers" class="btn btn-ghost">Join the Directory</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#top" class="logo-lockup"><span class="word">BLEND<span class="amp">&amp;</span>CO.</span></a>
+        <p>The modern guide to men's grooming, health, and lifestyle — trusted barber discovery, better routines, and local recommendations that matter.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Discover</h4>
+        <ul>
+          <li><a href="#explore">Barber Directory</a></li>
+          <li><a href="#editorial">City Guides</a></li>
+          <li><a href="#editorial">Editorial</a></li>
+          <li><a href="#how">How It Works</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>For Barbers</h4>
+        <ul>
+          <li><a href="#barbers">Claim a Listing</a></li>
+          <li><a href="#barbers">Submit a Shop</a></li>
+          <li><a href="#barbers">Featured Placements</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#what">About Blend &amp; Co.</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Blend &amp; Co. All Rights Reserved.</span>
+      <div class="socials"><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">X</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var toggle = document.getElementById('navToggle');
+    var nav = document.getElementById('nav');
+    if (toggle && nav) {
+      toggle.addEventListener('click', function () {
+        var open = nav.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      nav.querySelectorAll('.nav-links a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          nav.classList.remove('open');
+          toggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var reveals = document.querySelectorAll('.reveal');
+    if (!reduceMotion && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+      reveals.forEach(function (el) { io.observe(el); });
+    } else {
+      reveals.forEach(function (el) { el.classList.add('in-view'); });
+    }
+  })();
+</script>
+
+</body>
+</html>
